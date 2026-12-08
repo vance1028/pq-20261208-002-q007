@@ -1,0 +1,16 @@
+{
+  "name": "stagecraft-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@11.19.1",
+  "type": "module",
+  "description": "Compile and run offline creative handoff workflows.",
+  "engines": {
+    "node": "24.22.2"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node bin/check.js",
+    "demo": "node examples/walkthrough.js"
+  }
+}

@@ -1,0 +1,31 @@
+# A synthetic field studio workflow.
+workflow FieldCut version "1.2.0" {
+  input assignment: text;
+  input reviewAll: bool = false;
+  input minScore: int = 70;
+  start ingest;
+
+  stage ingest requires camera {
+    output asset: text;
+    output needsReview: bool;
+    goto review when input.reviewAll || out.needsReview;
+    otherwise master;
+  }
+
+  stage review requires viewer {
+    output score: int;
+    output approved: bool;
+    goto master when out.approved && out.score >= input.minScore;
+    otherwise hold;
+  }
+
+  stage master requires exportTool, color {
+    output render: text;
+    otherwise done;
+  }
+
+  stage hold requires viewer {
+    output reason: text;
+    otherwise done;
+  }
+}

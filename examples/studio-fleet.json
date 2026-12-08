@@ -1,0 +1,7 @@
+{
+  "devices": [
+    { "id": "tablet", "capabilities": ["viewer"] },
+    { "id": "suite", "capabilities": ["viewer", "exportTool", "color"] },
+    { "id": "phone", "capabilities": ["camera"] }
+  ]
+}
